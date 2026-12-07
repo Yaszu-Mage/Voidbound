@@ -7,8 +7,8 @@ import org.starSlayer.utility.Vector3;
 import java.util.UUID;
 
 public class Player {
-    private Vector3 position;
-    private Vector2 rotation;
+    private Vector3 position = Vector3.ZERO;
+    private Vector2 rotation = Vector2.ZERO;
     private Vector3 color;
     public UUID uuid;
     private String name;

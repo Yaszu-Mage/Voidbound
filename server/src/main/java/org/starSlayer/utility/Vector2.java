@@ -33,4 +33,6 @@ public class Vector2 {
     public void setY(double y) {
         this.y = y;
     }
+
+    public static final  Vector2 ZERO = new Vector2(0, 0);
 }
