@@ -1,5 +1,6 @@
 extends Control
 @onready var code_edit: CodeEdit = $Window/Control/Codebox/CodeEdit
+@onready var codeBox : VBoxContainer =$Window/Control/Codebox
 @onready var window : Window = $Window
 @onready var begin = $Begin
 @onready var file_dialog: FileDialog = $FileDialog
@@ -12,6 +13,9 @@ extends Control
 var worldPreload = preload("res://scenes/baseWorld.tscn")
 var notificationActive = false
 func _ready() -> void:
+	var buttons = find_children("*", "BaseButton", true, false)
+	for button in buttons:
+		button.pressed.connect(onAnyButtonPressed.bind(button))
 	window.popup()
 	#center_camera_on_control()
 	begin.pressed.connect(specialAddressAsk)
@@ -26,6 +30,12 @@ func _ready() -> void:
 	load.pressed.connect(openFile)
 	save.pressed.connect(saveFile)
 
+const blip = preload("res://scenes/blip.tscn")
+func onAnyButtonPressed(baller) -> void:
+	print("ran")
+	var instance = blip.instantiate()
+	self.add_child(instance)
+	
 func openFile():
 	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	file_dialog.popup_centered()
@@ -107,3 +117,17 @@ func showNotification(title : String, body : String,time : float) -> void:
 		showNotification(title,body,time)
 func showConsole(value : String) -> void:
 	console.text = value
+
+
+func _on_window_close_requested() -> void:
+	codeBox.visible = false
+	window.visible = false
+	$"Open Editor/PanelContainer/Vbox/Editor".visible = true
+	onAnyButtonPressed(null)
+	
+
+
+func _on_button_pressed() -> void:
+	codeBox.visible = true
+	window.visible = true
+	$"Open Editor/PanelContainer/Vbox/Editor".visible = false

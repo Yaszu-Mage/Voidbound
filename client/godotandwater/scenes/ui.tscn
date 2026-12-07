@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://bkqsdm1l3qj2i" path="res://maintheme.tres" id="2_x4jx1"]
 [ext_resource type="Script" uid="uid://dtvob67kbv0c5" path="res://scripts/window.gd" id="3_gdt2y"]
 [ext_resource type="Texture2D" uid="uid://cwdumleummx5t" path="res://assets/pictures/star.png" id="3_yev5y"]
+[ext_resource type="PackedScene" uid="uid://dlwc1ichi2q3p" path="res://scenes/blip.tscn" id="5_wm3ai"]
 
 [sub_resource type="Theme" id="Theme_xlq6p"]
 
@@ -24,6 +25,42 @@ point_count = 2
 [sub_resource type="Gradient" id="Gradient_ryagu"]
 offsets = PackedFloat32Array(0, 0.42578125, 0.64453125, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gdt2y"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12838227, 0.00022899407, 0.29108563, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 19
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wm3ai"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.6625172, 0.5318466, 1, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 19
+
+[sub_resource type="Theme" id="Theme_g4v7s"]
+Button/styles/normal = SubResource("StyleBoxFlat_gdt2y")
+Button/styles/pressed = SubResource("StyleBoxFlat_wm3ai")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryagu"]
 bg_color = Color(0.37254903, 0, 0.46666667, 0.40784314)
@@ -224,6 +261,34 @@ angle_curve = SubResource("Curve_mwhv0")
 scale_amount_min = 0.3
 color_ramp = SubResource("Gradient_ryagu")
 
+[node name="Open Editor" type="MarginContainer" parent="." unique_id=808436973]
+layout_mode = 0
+offset_left = 982.0
+offset_right = 1152.0
+offset_bottom = 71.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="Open Editor" unique_id=498167709]
+layout_mode = 2
+
+[node name="Vbox" type="VBoxContainer" parent="Open Editor/PanelContainer" unique_id=1236312691]
+layout_mode = 2
+theme_override_constants/separation = 17
+
+[node name="Change Color" type="Button" parent="Open Editor/PanelContainer/Vbox" unique_id=1979835184]
+layout_mode = 2
+theme = SubResource("Theme_g4v7s")
+text = "Change Color"
+
+[node name="Editor" type="Button" parent="Open Editor/PanelContainer/Vbox" unique_id=1083803021]
+visible = false
+layout_mode = 2
+theme = SubResource("Theme_g4v7s")
+text = "Open Editor >:D"
+
 [node name="Begin" type="Button" parent="." unique_id=662145995]
 layout_mode = 1
 anchors_preset = 8
@@ -349,3 +414,8 @@ libraries/ = SubResource("AnimationLibrary_wm3ai")
 speed_scale = 2.0
 
 [node name="FileDialog" type="FileDialog" parent="." unique_id=1413231865]
+
+[node name="blip" parent="." unique_id=1344218935 instance=ExtResource("5_wm3ai")]
+
+[connection signal="close_requested" from="Window" to="." method="_on_window_close_requested"]
+[connection signal="pressed" from="Open Editor/PanelContainer/Vbox/Editor" to="." method="_on_button_pressed"]

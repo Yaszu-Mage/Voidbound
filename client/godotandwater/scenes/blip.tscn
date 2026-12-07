@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dlwc1ichi2q3p"]
+
+[ext_resource type="AudioStream" uid="uid://bk0xj874c0qvy" path="res://assets/audio/blip.wav" id="1_dc1mk"]
+[ext_resource type="Script" uid="uid://ecu4otv3fqhf" path="res://scripts/blip.gd" id="2_gp18b"]
+
+[node name="blip" type="AudioStreamPlayer" unique_id=1344218935]
+stream = ExtResource("1_dc1mk")
+script = ExtResource("2_gp18b")
