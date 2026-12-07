@@ -135,6 +135,38 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_yev5y")
 
+[node name="Color Pallete" type="Window" parent="." unique_id=1153862252]
+oversampling_override = 1.0
+title = "Color Picker"
+initial_position = 1
+size = Vector2i(304, 549)
+visible = false
+wrap_controls = true
+content_scale_mode = 2
+content_scale_aspect = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Color Pallete" unique_id=2134313970]
+offset_right = 298.0
+offset_bottom = 607.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Color Pallete/MarginContainer" unique_id=1789718493]
+layout_mode = 2
+
+[node name="ColorPicker" type="ColorPicker" parent="Color Pallete/MarginContainer/VBoxContainer" unique_id=1099125704]
+layout_mode = 2
+edit_alpha = false
+picker_shape = 1
+sampler_visible = false
+presets_visible = false
+
+[node name="Send" type="Button" parent="Color Pallete/MarginContainer/VBoxContainer" unique_id=165714863]
+layout_mode = 2
+text = "Submit"
+
 [node name="Window" type="Window" parent="." unique_id=311957716]
 transparent_bg = true
 canvas_item_default_texture_filter = 0
@@ -417,5 +449,6 @@ speed_scale = 2.0
 
 [node name="blip" parent="." unique_id=1344218935 instance=ExtResource("5_wm3ai")]
 
+[connection signal="close_requested" from="Color Pallete" to="." method="_on_color_pallete_close_requested"]
 [connection signal="close_requested" from="Window" to="." method="_on_window_close_requested"]
 [connection signal="pressed" from="Open Editor/PanelContainer/Vbox/Editor" to="." method="_on_button_pressed"]

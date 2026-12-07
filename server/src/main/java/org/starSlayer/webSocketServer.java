@@ -104,13 +104,18 @@ public class webSocketServer extends WebSocketServer {
         CHAT,
         PING,
         JOIN,
-        CODE
+        CODE,
+        NONE,
+        COLOR
     }
 
     @Override
     public void onMessage(WebSocket conn, String message) {
         JsonObject json = JsonParser.parseString(message).getAsJsonObject();
-        MessageType messageType = MessageType.valueOf(json.get("type").getAsString());
+        MessageType messageType = MessageType.NONE;
+        try {
+            messageType = MessageType.valueOf(json.get("type").getAsString());
+        } catch (IllegalArgumentException _) {}
         timeOutHolder.put(conn,System.currentTimeMillis());
         switch (messageType) {
             case JOIN -> {
@@ -195,7 +200,7 @@ public class webSocketServer extends WebSocketServer {
                        //now time to ai this shit
                        if (APIKEY != null) {
                            HttpClient client = HttpClient.newHttpClient();
-                           String prompt = "You are a warden checking if code is safe, if it is unsafe reply with no, if the code is safe reply with yes, only reply with one of these responses. This is for a 3D multiplayer code sharing game, if this moves the camera more than 64 units away from the original position reply no. Be thourough and check it competently" + code;
+                           String prompt = "You are a warden checking if code is safe, if it is unsafe reply with no, if the code is safe reply with yes, only reply with one of these responses. This is for a 3D multiplayer code sharing game, if this moves the camera more than 64 units away from the original position reply no. Be thourough and check it competently ensure that you only reply with yes or no, no reasoning." + code;
                            JsonObject request = new JsonObject();
                            request.addProperty("model", "qwen/qwen4-35b-a3b");
                            JsonObject userMessage = new JsonObject();
@@ -221,7 +226,7 @@ public class webSocketServer extends WebSocketServer {
                            System.out.println("Status: " + response.statusCode());
                            System.out.println("Response: " + response.body());
                            if (response.body() != null) {
-                               if (response.body().contains("no")) {
+                               if (response.body().contains("is not safe")) {
                                    JsonObject errorJson = new JsonObject();
                                    errorJson.addProperty("type", "CODE-ERROR");
                                    errorJson.addProperty("output", "Your code is unsafe, it may contain malicious code or be harmful to the people around you.");
@@ -246,6 +251,12 @@ public class webSocketServer extends WebSocketServer {
                    outputJson.addProperty("output", output);
                    conn.send(outputJson.toString());
                 });
+            }
+            case NONE -> {
+
+            }
+            case COLOR -> {
+
             }
         }
         JsonObject update = new JsonObject();

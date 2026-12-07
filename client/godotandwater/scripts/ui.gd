@@ -3,7 +3,11 @@ extends Control
 @onready var codeBox : VBoxContainer =$Window/Control/Codebox
 @onready var window : Window = $Window
 @onready var begin = $Begin
+var colorNodeHeld : Node = null
+var world = null
 @onready var file_dialog: FileDialog = $FileDialog
+@onready var colorSubmitButton : Button = $"Color Pallete/MarginContainer/VBoxContainer/Send"
+@onready var changeColorButton : Button = $"Open Editor/PanelContainer/Vbox/Change Color"
 @onready var load: Button = $Window/Control/Codebox/Panel/MarginContainer/CenterContainer/HBoxContainer/load
 @onready var save: Button = $Window/Control/Codebox/Panel/MarginContainer/CenterContainer/HBoxContainer/save
 @onready var specialAddressYes = $"Special Address/HBoxContainer2/Yes"
@@ -30,6 +34,7 @@ func _ready() -> void:
 	load.pressed.connect(openFile)
 	save.pressed.connect(saveFile)
 
+
 const blip = preload("res://scenes/blip.tscn")
 func onAnyButtonPressed(baller) -> void:
 	var instance = blip.instantiate()
@@ -37,7 +42,18 @@ func onAnyButtonPressed(baller) -> void:
 		if baller.name == "send":
 			instance.audio = "Send"
 	self.add_child(instance)
-	
+
+func holdColorNode():
+	colorNodeHeld = changeColorButton
+	if !colorSubmitButton.pressed.is_connected(world.submitColor):
+		colorSubmitButton.pressed.connect(world.submitColor)
+	$"Color Pallete".visible = true
+
+func _process(delta: float) -> void:
+	if colorNodeHeld != null:
+		$"Color Pallete/MarginContainer/VBoxContainer/Send".visible = true
+	else:
+		$"Color Pallete/MarginContainer/VBoxContainer/Send".visible = false
 	
 func openFile():
 	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
@@ -72,6 +88,8 @@ func start() -> void:
 		var worldInstance = worldPreload.instantiate()
 		subviewPort.add_child(worldInstance)
 		$SubViewportContainer.visible = true
+		changeColorButton.pressed.connect(holdColorNode)
+		world = worldInstance
 		cleanUp()
 
 func cleanUp() -> void:
@@ -136,3 +154,7 @@ func _on_button_pressed() -> void:
 	codeBox.visible = true
 	window.visible = true
 	$"Open Editor/PanelContainer/Vbox/Editor".visible = false
+
+
+func _on_color_pallete_close_requested() -> void:
+	$"Color Pallete".visible = true

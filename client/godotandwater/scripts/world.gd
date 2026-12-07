@@ -28,7 +28,15 @@ func _ready() -> void:
 		push_error("Unable to connect.")
 		set_process(false)
 	sendButton.pressed.connect(sendCode)
-
+	
+func submitColor():
+	var color : Color = $"../../../Color Pallete/MarginContainer/VBoxContainer/ColorPicker".color
+	var sentColor = {"type": "COLOR", "r" : color.r, "g" : color.g, "b" : color.b}
+	send_json(sentColor)
+	$"../../../Color Pallete/MarginContainer/VBoxContainer/Send".pressed.disconnect(submitColor)
+	$"../../../Color Pallete".visible = false
+	print(sentColor)
+	
 
 func sendCode():
 	var code = codeEditor.text
