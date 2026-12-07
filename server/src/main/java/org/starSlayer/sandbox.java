@@ -85,6 +85,7 @@ public class sandbox {
                     .withNanoCPUs(500_000_000L) // 0.5 CPU cores
                     .withPidsLimit(64L) // no fork bombs
                     .withCapDrop(Capability.ALL)
+                    .withShmSize(256L * 1024L * 1024L)
                     .withBinds(
                             new Bind(scriptPath.toAbsolutePath().toString(),
                                     new Volume("/sandbox/script.gd"), AccessMode.ro),
