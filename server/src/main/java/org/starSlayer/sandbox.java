@@ -83,7 +83,7 @@ public class sandbox {
                     .withMemory(1028L * 1024L * 1024L) // 512MB (128MB is too tight for Godot; lower it again once it works)
                     .withMemorySwap(1028L * 1024L * 1024L)
                     .withNanoCPUs(500_000_000L) // 0.5 CPU cores
-                    .withPidsLimit(64L) // no fork bombs
+                    .withPidsLimit(512L) // no fork bombs
                     .withCapDrop(Capability.ALL)
                     .withShmSize(256L * 1024L * 1024L)
                     .withBinds(
