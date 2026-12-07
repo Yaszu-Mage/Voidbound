@@ -4,6 +4,12 @@ extends CharacterBody3D
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var rot : Vector2 = Vector2.ZERO
+var soundHandler = preload("res://scenes/blip.tscn")
+var lastPosition = self.global_position
+var tickHead = 100
+var tick = 0
+var distanceForStep = 4
+
 @onready var camera = $cambod/Camera3D
 func _ready() -> void:
 	self.global_position = Vector3(randi_range(0,16),self.global_position.y,randi_range(0,16))
@@ -37,6 +43,13 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 			velocity.z = move_toward(velocity.z, 0, SPEED)
 	move_and_slide()
+	if tick >= 20 && self.global_position.distance_to(lastPosition) >= distanceForStep && is_on_floor():
+		var instance = soundHandler.instantiate()
+		instance.audio = "Step"
+		add_child(instance)
+		tick = 0
+		lastPosition = self.global_position
+	tick += 1
 
 const sense = 0.001
 const lowestRot = 70

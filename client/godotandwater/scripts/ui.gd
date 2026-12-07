@@ -32,9 +32,12 @@ func _ready() -> void:
 
 const blip = preload("res://scenes/blip.tscn")
 func onAnyButtonPressed(baller) -> void:
-	print("ran")
 	var instance = blip.instantiate()
+	if baller != null:
+		if baller.name == "send":
+			instance.audio = "Send"
 	self.add_child(instance)
+	
 	
 func openFile():
 	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
@@ -78,6 +81,8 @@ func cleanUp() -> void:
 		$"Special Address2".queue_free()
 	if $Begin != null:
 		$Begin.queue_free()
+	if $"Special Address" != null:
+		$"Special Address".queue_free()
 func startSpecial() -> void:
 	if !subviewPort.has_node("world"):
 		var worldInstance = worldPreload.instantiate()
