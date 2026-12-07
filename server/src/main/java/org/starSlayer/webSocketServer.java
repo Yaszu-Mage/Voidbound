@@ -15,6 +15,8 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public class webSocketServer extends WebSocketServer {
@@ -24,7 +26,8 @@ public class webSocketServer extends WebSocketServer {
     sandbox sandbox = new sandbox();
     public static ArrayList<String> BLOCKED = new ArrayList<>();
 
-
+    public static HashMap<WebSocket, Long> timeOutHolder = new HashMap<>();
+    long timeOutLimit = TimeUnit.SECONDS.toMillis(60);
 
     public webSocketServer(InetSocketAddress address) {
         super(address);
@@ -36,14 +39,29 @@ public class webSocketServer extends WebSocketServer {
         BLOCKED.add("FileAccess");
         BLOCKED.add("System");
         BLOCKED.add("system");
+
+        ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+        Runnable task = () -> {
+            for (WebSocket connection : players.keySet()) {
+                long currentTime = System.currentTimeMillis();
+                long timeout = timeOutHolder.get(connection);
+                if (currentTime - timeout > timeOutLimit) {
+                    players.remove(connection);
+                    JsonObject json = new JsonObject();
+                    json.addProperty("type", "TIMEOUT");
+                    connection.send(json.toString());
+                }
+            }
+        };
+        scheduler.scheduleAtFixedRate(task, 0, 60, TimeUnit.SECONDS);
     }
     @Override
     public void onOpen(WebSocket conn, ClientHandshake handshake) {
-        conn.send("Welcome to the server!");
         System.out.println("New connection established!");
         Player player = new Player(new Vector3(0, 0, 0), new Vector3(255, 0, 0));
         sandbox.players.put(conn,false);
         players.put(conn, player);
+        timeOutHolder.put(conn,System.currentTimeMillis());
         JsonObject json = new JsonObject();
         json.addProperty("type", "JOIN");
         json.addProperty("uuid", player.uuid.toString());
