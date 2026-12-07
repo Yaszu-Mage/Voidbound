@@ -261,34 +261,6 @@ angle_curve = SubResource("Curve_mwhv0")
 scale_amount_min = 0.3
 color_ramp = SubResource("Gradient_ryagu")
 
-[node name="Open Editor" type="MarginContainer" parent="." unique_id=808436973]
-layout_mode = 0
-offset_left = 982.0
-offset_right = 1152.0
-offset_bottom = 71.0
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="PanelContainer" type="PanelContainer" parent="Open Editor" unique_id=498167709]
-layout_mode = 2
-
-[node name="Vbox" type="VBoxContainer" parent="Open Editor/PanelContainer" unique_id=1236312691]
-layout_mode = 2
-theme_override_constants/separation = 17
-
-[node name="Change Color" type="Button" parent="Open Editor/PanelContainer/Vbox" unique_id=1979835184]
-layout_mode = 2
-theme = SubResource("Theme_g4v7s")
-text = "Change Color"
-
-[node name="Editor" type="Button" parent="Open Editor/PanelContainer/Vbox" unique_id=1083803021]
-visible = false
-layout_mode = 2
-theme = SubResource("Theme_g4v7s")
-text = "Open Editor >:D"
-
 [node name="Begin" type="Button" parent="." unique_id=662145995]
 layout_mode = 1
 anchors_preset = 8
@@ -381,6 +353,34 @@ grow_vertical = 2
 handle_input_locally = false
 size = Vector2i(1152, 648)
 render_target_update_mode = 0
+
+[node name="Open Editor" type="MarginContainer" parent="." unique_id=808436973]
+layout_mode = 0
+offset_left = 982.0
+offset_right = 1152.0
+offset_bottom = 71.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="Open Editor" unique_id=498167709]
+layout_mode = 2
+
+[node name="Vbox" type="VBoxContainer" parent="Open Editor/PanelContainer" unique_id=1236312691]
+layout_mode = 2
+theme_override_constants/separation = 17
+
+[node name="Change Color" type="Button" parent="Open Editor/PanelContainer/Vbox" unique_id=1979835184]
+layout_mode = 2
+theme = SubResource("Theme_g4v7s")
+text = "Change Color"
+
+[node name="Editor" type="Button" parent="Open Editor/PanelContainer/Vbox" unique_id=1083803021]
+visible = false
+layout_mode = 2
+theme = SubResource("Theme_g4v7s")
+text = "Open Editor >:D"
 
 [node name="Notification" type="PanelContainer" parent="." unique_id=1815725636]
 layout_mode = 1

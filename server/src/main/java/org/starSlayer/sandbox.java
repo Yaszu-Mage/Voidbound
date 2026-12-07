@@ -80,8 +80,8 @@ public class sandbox {
                     .withNetworkMode("none")
                     .withReadonlyRootfs(true)
                     .withTmpFs(Map.of("/tmp", "rw,nosuid,size=64m"))
-                    .withMemory(512L * 1024L * 1024L) // 512MB (128MB is too tight for Godot; lower it again once it works)
-                    .withMemorySwap(512L * 1024L * 1024L)
+                    .withMemory(1028L * 1024L * 1024L) // 512MB (128MB is too tight for Godot; lower it again once it works)
+                    .withMemorySwap(1028L * 1024L * 1024L)
                     .withNanoCPUs(500_000_000L) // 0.5 CPU cores
                     .withPidsLimit(64L) // no fork bombs
                     .withCapDrop(Capability.ALL)
