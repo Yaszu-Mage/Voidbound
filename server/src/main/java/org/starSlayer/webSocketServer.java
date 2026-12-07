@@ -42,6 +42,7 @@ public class webSocketServer extends WebSocketServer {
         conn.send("Welcome to the server!");
         System.out.println("New connection established!");
         Player player = new Player(new Vector3(0, 0, 0), new Vector3(255, 0, 0));
+        sandbox.players.put(conn,false);
         players.put(conn, player);
         JsonObject json = new JsonObject();
         json.addProperty("type", "JOIN");
