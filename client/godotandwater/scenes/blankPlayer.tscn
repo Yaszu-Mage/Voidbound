@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bvh23g0bhyjul"]
 
+[ext_resource type="Script" uid="uid://drse7hp4n8fh8" path="res://scripts/blank_player.gd" id="1_c0x6x"]
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f6dnf"]
@@ -11,6 +13,7 @@ emission = Color(1, 0.07450981, 0, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_c0x6x"]
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1904033301]
+script = ExtResource("1_c0x6x")
 
 [node name="cambod" type="Node3D" parent="." unique_id=722280186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

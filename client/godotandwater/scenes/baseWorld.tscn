@@ -41,4 +41,6 @@ shape = SubResource("WorldBoundaryShape3D_mwhv0")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
+[node name="players" type="Node3D" parent="." unique_id=1458218429]
+
 [node name="player" parent="." unique_id=989034001 instance=ExtResource("2_wwxcb")]

@@ -2,7 +2,7 @@ extends Node3D
 
 
 @export var websocketUrl = "wss://void.shootingstar.dev"
-
+@onready var playerContainer = $players
 @onready var UI = $"../../.."
 @onready var sendButton : Button = $"../../../Window/Control/Codebox/Panel/MarginContainer/CenterContainer/HBoxContainer/send"
 @onready var codeEditor : CodeEdit = $"../../../Window/Control/Codebox/CodeEdit"
@@ -67,9 +67,20 @@ func _process(delta: float) -> void:
 			var err = socket.connect_to_url(websocketUrl)
 		
 func _handle_array(data : Array) -> void:
+	var hasInvalidatedData = false
 	for entry in data:
 		if typeof(entry) != TYPE_DICTIONARY:
 			continue
+		if entry["type"] == "PLAYER_INFORMATION":
+			if hasInvalidatedData:
+				#invalidate data
+				for child in playerContainer.get_children():
+					child.valid = false
+			var playerInstance = playerContainer.get_node(entry["uuid"])
+			playerInstance.valid = true 
+			for child in playerContainer.get_children():
+					if child.valid == false:
+						child.free()
 		_handle_message(entry)
 
 var players = []
@@ -93,8 +104,8 @@ func _handle_message(data : Dictionary) -> void:
 			_handle_array(activePlayers)
 		"PLAYER-INFORMATION":
 			if player.name == data["uuid"]: return
-			if (self.has_node(data["uuid"])):
-				var playerInstance = self.get_node(data["uuid"])
+			if (playerContainer.has_node(data["uuid"])):
+				var playerInstance = playerContainer.get_node(data["uuid"])
 				var givenPosition = Vector3(data["x"],data["y"],data["z"])
 				playerInstance.global_position = givenPosition
 				var yaw = data["yaw"]
@@ -104,8 +115,9 @@ func _handle_message(data : Dictionary) -> void:
 			else:
 				var shellInstance = shell.instantiate()
 				shellInstance.name = data["uuid"]
-				add_child(shellInstance)
-			print(data)
+				playerContainer.add_child(shellInstance)
+			##CLEANUP
+			
 		"CODE-OUTPUT":
 			UI.showConsole(data["output"])
 			#cool code works
