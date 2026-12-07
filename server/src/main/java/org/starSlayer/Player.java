@@ -78,6 +78,8 @@ public class Player {
         json.addProperty("r", color.getX());
         json.addProperty("g", color.getY());
         json.addProperty("b", color.getZ());
+        json.addProperty("yaw", rotation.getX());
+        json.addProperty("pitch", rotation.getY());
         return json;
     }
 
