@@ -210,7 +210,7 @@ text = "extends Node
 
 func _ready():
 	print(\"baller\")"
-placeholder_text = "extends SceneTree
+placeholder_text = "extends Node
 
 func _ready():
 	print(\"baller\")"
