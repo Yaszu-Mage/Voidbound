@@ -15,4 +15,4 @@ RUN curl -L https://github.com/godotengine/godot/releases/download/4.7.2-stable/
 
 USER sandboxuser
 WORKDIR /sandbox
-ENTRYPOINT ["godot", "--headless --rendering-driver dummy --single-threaded"]
+ENTRYPOINT ["godot", "--headless --single-threaded"]
