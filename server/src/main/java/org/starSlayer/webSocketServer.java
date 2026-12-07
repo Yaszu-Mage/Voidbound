@@ -183,7 +183,8 @@ public class webSocketServer extends WebSocketServer {
 
     @Override
     public void onError(WebSocket conn, Exception ex) {
-
+        System.err.println("WebSocket error: " + ex);
+        ex.printStackTrace();
     }
 
     @Override
