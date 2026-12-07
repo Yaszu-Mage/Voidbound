@@ -198,9 +198,11 @@ public class webSocketServer extends WebSocketServer {
                            String prompt = "You are a warden checking if code is safe, if it is unsafe reply with no, if the code is safe reply with yes, only reply with one of these responses. This is for a 3D multiplayer code sharing game, if this moves the camera more than 64 units away from the original position reply no. Be thourough and check it competently" + code;
                            JsonObject request = new JsonObject();
                            request.addProperty("model", "~recursive/flint-latest:free");
-                           JsonObject messages = new JsonObject();
-                           messages.addProperty("role","user");
-                           messages.addProperty("content",prompt);
+                           JsonObject userMessage = new JsonObject();
+                           userMessage.addProperty("role", "user");
+                           userMessage.addProperty("content", prompt);
+                           JsonArray messages = new JsonArray();
+                           messages.add(userMessage);
                            request.add("messages",messages);
                            HttpRequest httpRequest = HttpRequest.newBuilder()
                                    .uri(URI.create("https://ai.hackclub.com/proxy/v1/chat/completions"))
