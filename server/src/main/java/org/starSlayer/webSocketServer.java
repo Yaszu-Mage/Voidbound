@@ -50,6 +50,7 @@ public class webSocketServer extends WebSocketServer {
                     JsonObject json = new JsonObject();
                     json.addProperty("type", "TIMEOUT");
                     connection.send(json.toString());
+                    connection.close();
                 }
             }
         };
@@ -102,6 +103,7 @@ public class webSocketServer extends WebSocketServer {
     public void onMessage(WebSocket conn, String message) {
         JsonObject json = JsonParser.parseString(message).getAsJsonObject();
         MessageType messageType = MessageType.valueOf(json.get("type").getAsString());
+        timeOutHolder.put(conn,System.currentTimeMillis());
         switch (messageType) {
             case JOIN -> {
                 String username = json.get("username").getAsString();
@@ -109,6 +111,7 @@ public class webSocketServer extends WebSocketServer {
                 players.put(conn, player);
             }
             case UPDATE -> {
+
                 Player player = players.get(conn);
                 double x = json.get("x").getAsDouble();
                 double y = json.get("y").getAsDouble();
@@ -141,6 +144,7 @@ public class webSocketServer extends WebSocketServer {
                 /**
                  * Figure out who it's from, check if it's safe, check if it can compile
                  */
+
                 Player player = players.get(conn);
                 String code = json.get("code").getAsString();
                 System.out.println("Code received: " + code);
