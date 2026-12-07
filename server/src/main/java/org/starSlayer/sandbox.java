@@ -100,7 +100,7 @@ public class sandbox {
             containerId = dockerClient.createContainerCmd(IMAGE)
                     .withHostConfig(hostConfig)
                     .withEnv("HOME=/tmp", "XDG_DATA_HOME=/tmp", "XDG_CONFIG_HOME=/tmp", "XDG_CACHE_HOME=/tmp")
-                    .withCmd("godot", "--headless", "--script", "/sandbox/host_script.gd")
+                    .withCmd("--script", "/sandbox/host_script.gd")
                     .exec()
                     .getId();
             System.out.println("Created container " + containerId);
