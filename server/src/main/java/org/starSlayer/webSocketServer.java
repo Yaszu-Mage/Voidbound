@@ -10,7 +10,12 @@ import org.java_websocket.server.WebSocketServer;
 import org.starSlayer.utility.Vector2;
 import org.starSlayer.utility.Vector3;
 
+import java.io.IOException;
 import java.net.InetSocketAddress;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -49,6 +54,8 @@ public class webSocketServer extends WebSocketServer {
                     players.remove(connection);
                     JsonObject json = new JsonObject();
                     json.addProperty("type", "TIMEOUT");
+                    System.out.println("Player timed out.");
+                    timeOutHolder.remove(connection);
                     connection.send(json.toString());
                     connection.close();
                 }
@@ -56,6 +63,7 @@ public class webSocketServer extends WebSocketServer {
         };
         scheduler.scheduleAtFixedRate(task, 0, 60, TimeUnit.SECONDS);
     }
+    private static final String APIKEY = System.getenv("APIKEY");
     @Override
     public void onOpen(WebSocket conn, ClientHandshake handshake) {
         System.out.println("New connection established!");
@@ -164,6 +172,11 @@ public class webSocketServer extends WebSocketServer {
                 }
                 System.out.println("Code is safe to run.");
                 CompletableFuture<String> resultFuture = new CompletableFuture<>();
+
+
+
+
+
                 try {
                     System.out.println("Running code: " + code);
                     sandbox.runScript(code, 20,resultFuture,conn);
@@ -179,6 +192,44 @@ public class webSocketServer extends WebSocketServer {
                           outputJson.addProperty("code", code);
                           outputJson.addProperty("uuid", player.uuid.toString());
                           activeScripts.put(player, code);
+                       //now time to ai this shit
+                       if (APIKEY != null) {
+                           HttpClient client = HttpClient.newHttpClient();
+                           String prompt = "You are a warden checking if code is safe, if it is unsafe reply with no, if the code is safe reply with yes, only reply with one of these responses. This is for a 3D multiplayer code sharing game, if this moves the camera more than 64 units away from the original position reply no. Be thourough and check it competently" + code;
+                           JsonObject request = new JsonObject();
+                           request.addProperty("model", "~recursive/flint-latest:free");
+                           JsonObject messages = new JsonObject();
+                           messages.addProperty("role","user");
+                           messages.addProperty("content",prompt);
+                           request.add("messages",messages);
+                           HttpRequest httpRequest = HttpRequest.newBuilder()
+                                   .uri(URI.create("https://ai.hackclub.com/proxy/v1/chat/completions"))
+                                   .header("Authorization", "Bearer " + APIKEY)
+                                   .header("Content-Type", "application/json")
+                                   .POST(HttpRequest.BodyPublishers.ofString(request.toString()))
+                                   .build();
+                           HttpResponse<String> response = null;
+                           try {
+                               response = client.send(httpRequest, HttpResponse.BodyHandlers.ofString());
+                           } catch (IOException e) {
+                               throw new RuntimeException(e);
+                           } catch (InterruptedException e) {
+                               throw new RuntimeException(e);
+                           }
+                           System.out.println("Status: " + response.statusCode());
+                           System.out.println("Response: " + response.body());
+                           if (response.body() != null) {
+                               if (response.body().contains("no")) {
+                                   JsonObject errorJson = new JsonObject();
+                                   errorJson.addProperty("type", "CODE-ERROR");
+                                   errorJson.addProperty("output", "Your code is unsafe, it may contain malicious code or be harmful to the people around you.");
+                                   conn.send(errorJson.toString());
+                                   return;
+                               }
+                           }
+                       }
+
+
                           for (WebSocket connection : players.keySet()) {
                               if (players.get(connection).equals(player)) {
                                   continue; // Skip the player who sent the code
