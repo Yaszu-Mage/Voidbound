@@ -57,7 +57,7 @@ func _process(delta: float) -> void:
 						_handle_message(data)
 					TYPE_ARRAY:
 						_handle_array(data)
-		var update = {"type" : "UPDATE","x" : player.global_position.x, "y" : player.global_position.y, "z" : player.global_position.z}
+		var update = {"type" : "UPDATE","x" : player.global_position.x, "y" : player.global_position.y, "z" : player.global_position.z, "yaw": player.rot.y, "pitch" : player.rot.x }
 		if pingCounter >= 10:
 			send_json(update)
 			pingCounter = 0

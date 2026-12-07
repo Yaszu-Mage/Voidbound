@@ -3,6 +3,7 @@ extends CharacterBody3D
 @onready var checker : MeshInstance3D = $checker
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
+var rot : Vector2 = Vector2.ZERO
 @onready var camera = $cambod/Camera3D
 func _ready() -> void:
 	self.global_position = Vector3(randi_range(0,16),self.global_position.y,randi_range(0,16))
@@ -46,3 +47,4 @@ func _unhandled_input(event: InputEvent) -> void:
 		$cambod.rotate_y(-event.relative.x * sense)
 		camera.rotate_x(-event.relative.y * sense)
 		camera.rotation.x = clampf(camera.rotation.x, -deg_to_rad(lowestRot), deg_to_rad(highestRot))
+		rot = Vector2(camera.rotation.x,$cambod.rotation.y)
