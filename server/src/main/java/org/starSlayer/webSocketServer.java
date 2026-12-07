@@ -197,7 +197,7 @@ public class webSocketServer extends WebSocketServer {
                            HttpClient client = HttpClient.newHttpClient();
                            String prompt = "You are a warden checking if code is safe, if it is unsafe reply with no, if the code is safe reply with yes, only reply with one of these responses. This is for a 3D multiplayer code sharing game, if this moves the camera more than 64 units away from the original position reply no. Be thourough and check it competently" + code;
                            JsonObject request = new JsonObject();
-                           request.addProperty("model", "~recursive/flint-latest:free");
+                           request.addProperty("model", "qwen/qwen4-35b-a3b");
                            JsonObject userMessage = new JsonObject();
                            userMessage.addProperty("role", "user");
                            userMessage.addProperty("content", prompt);
