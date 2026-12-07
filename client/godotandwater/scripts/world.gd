@@ -97,6 +97,10 @@ func _handle_message(data : Dictionary) -> void:
 				var playerInstance = self.get_node(data["uuid"])
 				var givenPosition = Vector3(data["x"],data["y"],data["z"])
 				playerInstance.global_position = givenPosition
+				var yaw = data["yaw"]
+				playerInstance.rotation.y = yaw
+				var pitch = data["pitch"]
+				playerInstance.rotation.x = pitch
 			else:
 				var shellInstance = shell.instantiate()
 				shellInstance.name = data["uuid"]

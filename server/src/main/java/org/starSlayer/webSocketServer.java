@@ -90,11 +90,9 @@ public class webSocketServer extends WebSocketServer {
             }
             case UPDATE -> {
                 Player player = players.get(conn);
-
                 double x = json.get("x").getAsDouble();
                 double y = json.get("y").getAsDouble();
                 double z = json.get("z").getAsDouble();
-
                 Vector3 newPosition = new Vector3(x, y, z);
                 boolean isLegalMove = player.isLegal(newPosition);
                 try {
@@ -112,6 +110,8 @@ public class webSocketServer extends WebSocketServer {
                     updateJson.addProperty("x", player.getPosition().getX());
                     updateJson.addProperty("y", player.getPosition().getY());
                     updateJson.addProperty("z", player.getPosition().getZ());
+                    updateJson.addProperty("yaw", player.getRotation().getX());
+                    updateJson.addProperty("pitch", player.getRotation().getY());
                     updateJson.add("isLegal", new JsonPrimitive(isLegalMove));
                     conn.send(updateJson.toString());
                 }

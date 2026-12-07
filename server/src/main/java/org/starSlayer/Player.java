@@ -60,6 +60,10 @@ public class Player {
         return !(position.distanceTo(this.position) > 10);
 
     }
+
+    public Vector2 getRotation() {
+        return rotation;
+    }
     public Vector3 getPosition() {
         return position;
     }
