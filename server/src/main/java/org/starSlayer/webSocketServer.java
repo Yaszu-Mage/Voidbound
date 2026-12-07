@@ -87,6 +87,7 @@ public class webSocketServer extends WebSocketServer {
     @Override
     public void onClose(WebSocket conn, int code, String reason, boolean remote) {
         players.remove(conn);
+        System.out.println("Connection closed.");
     }
 
     enum MessageType {
