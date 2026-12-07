@@ -49,16 +49,13 @@ public class sandbox {
             future.complete("ERROR: Already running a script for this player.");
             return;
         }
-
         players.put(conn, true);
-
         System.out.println("Running script: " + script);
         HttpClient.Builder httpClientBuilder = HttpClient.newBuilder();
         Path tempDir = null;
         String containerId = null;
         StringBuilder output = new StringBuilder();
         boolean timedOut = false;
-
         try {
             try {
                 dockerClient.inspectImageCmd(IMAGE).exec();

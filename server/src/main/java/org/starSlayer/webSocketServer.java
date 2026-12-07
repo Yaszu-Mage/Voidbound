@@ -7,6 +7,7 @@ import com.google.gson.JsonPrimitive;
 import org.java_websocket.WebSocket;
 import org.java_websocket.handshake.ClientHandshake;
 import org.java_websocket.server.WebSocketServer;
+import org.starSlayer.utility.Vector2;
 import org.starSlayer.utility.Vector3;
 
 import java.net.InetSocketAddress;
@@ -39,6 +40,7 @@ public class webSocketServer extends WebSocketServer {
     @Override
     public void onOpen(WebSocket conn, ClientHandshake handshake) {
         conn.send("Welcome to the server!");
+        System.out.println("New connection established!");
         Player player = new Player(new Vector3(0, 0, 0), new Vector3(255, 0, 0));
         players.put(conn, player);
         JsonObject json = new JsonObject();
@@ -92,9 +94,17 @@ public class webSocketServer extends WebSocketServer {
                 double x = json.get("x").getAsDouble();
                 double y = json.get("y").getAsDouble();
                 double z = json.get("z").getAsDouble();
+
                 Vector3 newPosition = new Vector3(x, y, z);
                 boolean isLegalMove = player.isLegal(newPosition);
-                player.move(newPosition);
+                try {
+                    double yaw = json.get("yaw").getAsDouble();
+                    double pitch = json.get("pitch").getAsDouble();
+                    player.move(newPosition, new Vector2(yaw, pitch));
+                } catch (Exception e) {
+                    player.move(newPosition);
+                }
+
                 if (isLegalMove) {
                     JsonObject updateJson = new JsonObject();
                     updateJson.addProperty("type", "SELF-UPDATE");

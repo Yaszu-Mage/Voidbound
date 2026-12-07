@@ -1,12 +1,14 @@
 package org.starSlayer;
 
 import com.google.gson.JsonObject;
+import org.starSlayer.utility.Vector2;
 import org.starSlayer.utility.Vector3;
 
 import java.util.UUID;
 
 public class Player {
     private Vector3 position;
+    private Vector2 rotation;
     private Vector3 color;
     public UUID uuid;
     private String name;
@@ -37,8 +39,15 @@ public class Player {
         if (isLegal(secondaryPosition)) {
             position.set(secondaryPosition);
         }
-
     }
+
+    public void move(Vector3 secondaryPosition, Vector2 yawPitch) {
+        if (isLegal(secondaryPosition)) {
+            position.set(secondaryPosition);
+            rotation = yawPitch;
+        }
+    }
+
     public int worldBorder = 1000;
     public boolean isLegal(Vector3 position) {
         //Check distance from position, if it's above a certain value and no teleport then rubberband

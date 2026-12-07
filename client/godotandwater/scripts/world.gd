@@ -1,7 +1,7 @@
 extends Node3D
 
 
-@export var websocketUrl = "wss://socket.yaszu.xyz"
+@export var websocketUrl = "wss://void.shootingstar.dev"
 
 @onready var UI = $"../../.."
 @onready var sendButton : Button = $"../../../Window/Control/Codebox/Panel/MarginContainer/CenterContainer/HBoxContainer/send"
