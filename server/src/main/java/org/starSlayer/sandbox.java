@@ -27,7 +27,7 @@ public class sandbox {
     public static final HashMap<WebSocket, Boolean> players = new HashMap<>();
     // Debug: set -Dsandbox.keep=true (or env SANDBOX_KEEP=1) to leave containers
     // in place so they show up in Docker Desktop / `docker ps -a`.
-    private static final boolean KEEP_CONTAINER = true;
+    private static final boolean KEEP_CONTAINER = Boolean.getBoolean("sandbox.keep") || "1".equals(System.getenv("SANDBOX_KEEP"));;
 
     private final DockerClient dockerClient;
 
