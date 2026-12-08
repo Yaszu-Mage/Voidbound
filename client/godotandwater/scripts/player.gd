@@ -17,6 +17,7 @@ func _ready() -> void:
 
 
 func setColor(color : Color):
+	print("ran")
 	self.color = color
 	var material1 : Material = $cambod/soul.get_surface_override_material(0)
 	material1.albedo_color = color
