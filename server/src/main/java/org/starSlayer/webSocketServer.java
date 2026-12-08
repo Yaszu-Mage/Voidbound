@@ -256,7 +256,12 @@ public class webSocketServer extends WebSocketServer {
 
             }
             case COLOR -> {
-
+                Player player = players.get(conn);
+                double r = json.get("r").getAsDouble();
+                double g = json.get("g").getAsDouble();
+                double b = json.get("b").getAsDouble();
+                Vector3 color = new Vector3(r, g, b);
+                player.setColor(color);
             }
         }
         JsonObject update = new JsonObject();

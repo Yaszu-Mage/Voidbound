@@ -20,7 +20,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="cambod" unique_id=638429589]
 visible = false
-current = true
 
 [node name="soul" type="MeshInstance3D" parent="cambod" unique_id=467808240]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)

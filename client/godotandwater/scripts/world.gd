@@ -120,10 +120,13 @@ func _handle_message(data : Dictionary) -> void:
 				playerInstance.rotation.y = yaw
 				var pitch = data["pitch"]
 				playerInstance.rotation.x = pitch
+				var color = Color(data["r"],data["g"],data["b"],1)
+				playerInstance.setColor(color)
 			else:
 				var shellInstance = shell.instantiate()
 				shellInstance.name = data["uuid"]
 				playerContainer.add_child(shellInstance)
+			
 			##CLEANUP
 			
 		"CODE-OUTPUT":

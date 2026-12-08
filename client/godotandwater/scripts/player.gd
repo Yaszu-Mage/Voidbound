@@ -9,10 +9,22 @@ var lastPosition = self.global_position
 var tickHead = 100
 var tick = 0
 var distanceForStep = 4
+var color : Color = Color.RED
 
 @onready var camera = $cambod/Camera3D
 func _ready() -> void:
 	self.global_position = Vector3(randi_range(0,16),self.global_position.y,randi_range(0,16))
+
+
+func setColor(color : Color):
+	self.color = color
+	var material1 : Material = $cambod/soul.get_surface_override_material(0)
+	material1.albedo_color = color
+	material1.emission = color
+	var material2 : Material = $cambod/soul.get_surface_override_material(1)
+	material2.albedo_color = color
+	material2.emission = color
+	
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
