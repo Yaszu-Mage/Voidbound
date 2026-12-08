@@ -58,7 +58,7 @@ public class webSocketServer extends WebSocketServer {
                     json.addProperty("type", "TIMEOUT");
                     System.out.println("Player timed out.");
                     timeOutHolder.remove(connection);
-                    
+
                 }
             }
             for (WebSocket connection : toRemove) {

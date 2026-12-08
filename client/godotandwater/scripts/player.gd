@@ -16,8 +16,12 @@ var color : Color = Color.RED
 @onready var camera = $cambod/Camera3D
 func _ready() -> void:
 	self.global_position = Vector3(randi_range(0,16),self.global_position.y,randi_range(0,16))
+	jumpButton.pressed.connect(jump)
 	
 
+func jump():
+	if is_on_floor():
+		velocity.y = JUMP_VELOCITY
 
 func setColor(color : Color):
 	print("ran")
@@ -31,6 +35,7 @@ func setColor(color : Color):
 
 var isMobile = OS.get_name() == "mobile" or OS.get_name() == "android"
 @onready var joystick : VirtualJoystick = world.joystick
+@onready var jumpButton : BaseButton = $"../../../../Mobile Controls/Buttons/Jump"
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	checker.global_position.y = 0
