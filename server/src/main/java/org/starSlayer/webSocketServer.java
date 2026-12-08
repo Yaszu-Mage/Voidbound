@@ -96,7 +96,12 @@ public class webSocketServer extends WebSocketServer {
     @Override
     public void onClose(WebSocket conn, int code, String reason, boolean remote) {
         players.remove(conn);
-        System.out.println("Connection closed.");
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "TIMEOUT");
+        System.out.println("Player timed out.");
+        timeOutHolder.remove(conn);
+        conn.send(json.toString());
+        conn.close();
     }
 
     enum MessageType {

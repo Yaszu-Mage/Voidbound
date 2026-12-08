@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dtvob67kbv0c5" path="res://scripts/window.gd" id="3_gdt2y"]
 [ext_resource type="Texture2D" uid="uid://cwdumleummx5t" path="res://assets/pictures/star.png" id="3_yev5y"]
 [ext_resource type="PackedScene" uid="uid://dlwc1ichi2q3p" path="res://scenes/blip.tscn" id="5_wm3ai"]
+[ext_resource type="Texture2D" uid="uid://c5pmck2mug05k" path="res://assets/pictures/jumpbutton.png" id="6_8dubc"]
 
 [sub_resource type="Theme" id="Theme_xlq6p"]
 
@@ -25,6 +26,22 @@ point_count = 2
 [sub_resource type="Gradient" id="Gradient_ryagu"]
 offsets = PackedFloat32Array(0, 0.42578125, 0.64453125, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8dubc"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 0.6)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 10000
+corner_radius_top_right = 10000
+corner_radius_bottom_right = 10000
+corner_radius_bottom_left = 10000
+corner_detail = 20
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gdt2y"]
 content_margin_left = 4.0
@@ -293,21 +310,6 @@ angle_curve = SubResource("Curve_mwhv0")
 scale_amount_min = 0.3
 color_ramp = SubResource("Gradient_ryagu")
 
-[node name="Begin" type="Button" parent="." unique_id=662145995]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -72.0
-offset_top = -15.5
-offset_right = 72.0
-offset_bottom = 15.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "Begin Connection"
-
 [node name="Special Address" type="VBoxContainer" parent="." unique_id=1505636778]
 visible = false
 custom_minimum_size = Vector2(256, 0)
@@ -385,6 +387,67 @@ grow_vertical = 2
 handle_input_locally = false
 size = Vector2i(1152, 648)
 render_target_update_mode = 0
+
+[node name="Mobile Controls" type="Control" parent="." unique_id=338782008]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="JoyStick" type="MarginContainer" parent="Mobile Controls" unique_id=1213120289]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -280.0
+offset_right = 280.0
+grow_vertical = 0
+theme_override_constants/margin_left = 140
+theme_override_constants/margin_top = 140
+theme_override_constants/margin_right = 140
+theme_override_constants/margin_bottom = 140
+
+[node name="joy" type="VirtualJoystick" parent="Mobile Controls/JoyStick" unique_id=253528303]
+layout_mode = 2
+theme_override_styles/normal_joystick = SubResource("StyleBoxFlat_8dubc")
+
+[node name="Buttons" type="MarginContainer" parent="Mobile Controls" unique_id=859833430]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -329.0
+offset_top = -311.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="Jump" type="TextureButton" parent="Mobile Controls/Buttons" unique_id=1277982162]
+layout_mode = 2
+texture_normal = ExtResource("6_8dubc")
+stretch_mode = 3
+
+[node name="Begin" type="Button" parent="." unique_id=662145995]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -72.0
+offset_top = -15.5
+offset_right = 72.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Begin Connection"
 
 [node name="Open Editor" type="MarginContainer" parent="." unique_id=808436973]
 layout_mode = 0

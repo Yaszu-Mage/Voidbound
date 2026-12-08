@@ -10,10 +10,13 @@ var tickHead = 100
 var tick = 0
 var distanceForStep = 4
 var color : Color = Color.RED
+@onready var world = self.get_parent()
+
 
 @onready var camera = $cambod/Camera3D
 func _ready() -> void:
 	self.global_position = Vector3(randi_range(0,16),self.global_position.y,randi_range(0,16))
+	
 
 
 func setColor(color : Color):
@@ -25,12 +28,17 @@ func setColor(color : Color):
 	var material2 : Material = $cambod/soul.get_surface_override_material(1)
 	material2.albedo_color = color
 	material2.emission = color
-	
 
+var isMobile = OS.get_name() == "mobile" or OS.get_name() == "android"
+@onready var joystick : VirtualJoystick = world.joystick
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	checker.global_position.y = 0
 	var direction = Vector2.ZERO
+	if isMobile:
+		var joyStickdir := Input.get_vector("ui_left","ui_right","ui_up","ui_down")
+		direction += joyStickdir
+		direction = Vector2(clamp(direction.x,-1,1),clamp(direction.y,-1,1))
 	if not is_on_floor():
 			velocity += get_gravity() * delta
 	if (Input.is_action_just_pressed("escape")):

@@ -7,6 +7,9 @@ extends Node3D
 @onready var sendButton : Button = $"../../../Window/Control/Codebox/Panel/MarginContainer/CenterContainer/HBoxContainer/send"
 @onready var codeEditor : CodeEdit = $"../../../Window/Control/Codebox/CodeEdit"
 @export var shell = preload("res://scenes/shellPlayer.tscn")
+@onready var mobileFolder = $"../../../Mobile Controls"
+@onready var joystick : VirtualJoystick = mobileFolder.get_node("JoyStick").get_node("joy")
+@onready var jumpButton : BaseButton = mobileFolder.get_node("Buttons").get_node("Jump")
 var socket = WebSocketPeer.new()
 @onready var player = $player
 var pingCounter = 5
@@ -28,7 +31,13 @@ func _ready() -> void:
 		push_error("Unable to connect.")
 		set_process(false)
 	sendButton.pressed.connect(sendCode)
-	
+
+
+func _notification(what):
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		socket.close()
+		get_tree().quit() # default behavior
+
 func submitColor():
 	var color : Color = $"../../../Color Pallete/MarginContainer/VBoxContainer/ColorPicker".color
 	var sentColor = {"type": "COLOR", "r" : color.r, "g" : color.g, "b" : color.b}
@@ -47,6 +56,7 @@ func sendCode():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
 	socket.poll()
 	var state := socket.get_ready_state()
 	if state == WebSocketPeer.STATE_OPEN:

@@ -3,6 +3,8 @@ extends Control
 @onready var codeBox : VBoxContainer =$Window/Control/Codebox
 @onready var window : Window = $Window
 @onready var begin = $Begin
+@onready var joystick : VirtualJoystick = $"Mobile Controls/JoyStick/VirtualJoystick"
+@onready var mobileFolder = $"Mobile Controls"
 var colorNodeHeld : Node = null
 var world = null
 @onready var file_dialog: FileDialog = $FileDialog
@@ -91,6 +93,9 @@ func start() -> void:
 		changeColorButton.pressed.connect(holdColorNode)
 		world = worldInstance
 		cleanUp()
+		var platform := OS.get_name()
+		if platform == "android" or platform == "mobile":
+			$"Mobile Controls".visible = true
 
 func cleanUp() -> void:
 	if $Panel != null:
