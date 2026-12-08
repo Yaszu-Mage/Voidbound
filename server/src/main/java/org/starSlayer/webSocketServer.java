@@ -47,18 +47,24 @@ public class webSocketServer extends WebSocketServer {
 
         ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
         Runnable task = () -> {
+            ArrayList<WebSocket> toRemove = new ArrayList<>();
+            JsonObject json = new JsonObject();
             for (WebSocket connection : players.keySet()) {
                 long currentTime = System.currentTimeMillis();
                 long timeout = timeOutHolder.get(connection);
                 if (currentTime - timeout > timeOutLimit) {
-                    players.remove(connection);
-                    JsonObject json = new JsonObject();
+                    toRemove.add(connection);
+                    json = new JsonObject();
                     json.addProperty("type", "TIMEOUT");
                     System.out.println("Player timed out.");
                     timeOutHolder.remove(connection);
-                    connection.send(json.toString());
-                    connection.close();
+                    
                 }
+            }
+            for (WebSocket connection : toRemove) {
+                players.remove(connection);
+                connection.send(json.toString());
+                connection.close();
             }
         };
         scheduler.scheduleAtFixedRate(task, 0, 60, TimeUnit.SECONDS);
