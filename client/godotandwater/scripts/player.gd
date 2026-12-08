@@ -82,3 +82,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		camera.rotate_x(-event.relative.y * sense)
 		camera.rotation.x = clampf(camera.rotation.x, -deg_to_rad(lowestRot), deg_to_rad(highestRot))
 		rot = Vector2(camera.rotation.x,$cambod.rotation.y)
+	if event is InputEventGesture:
+		pass

@@ -90,8 +90,9 @@ func _handle_array(data : Array) -> void:
 		if typeof(entry) != TYPE_DICTIONARY:
 			continue
 		if entry["type"] == "PLAYER_INFORMATION":
-			if hasInvalidatedData:
+			if hasInvalidatedData == false:
 				#invalidate data
+				hasInvalidatedData == true
 				for child in playerContainer.get_children():
 					child.valid = false
 			var playerInstance = playerContainer.get_node(entry["uuid"])
